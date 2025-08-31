@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Ola {{ usuario }}.
+{% endblock %}
+
+{% block body %}
+    <h1>Artefatos Místicos</h1>
+    <h2>{{ titulo }}</h2>
+    <a href="{% url 'carrinho' %}" style="float: right; margin-bottom: 20px;">Ver Carrinho</a>
+    
+    {% if lista %}
+        {% for produto in lista %}
+            <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+                <h3>{{ produto.nome }} - Preço: <strong>R$ {{ produto.preco }}</strong></h3>
+                <form method="post" action="{% url 'adicionar_carrinho' produto.id %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit">Adicionar ao Carrinho</button>
+                </form>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Nenhum produto</p>
+    {% endif %}
+{% endblock %}
