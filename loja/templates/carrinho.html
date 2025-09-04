@@ -5,23 +5,27 @@
 {% endblock %}
 
 {% block body %}
-    <h1>Carrinho de Compras</h1>
-    <a href="{% url 'loja' %}">Voltar à Loja</a>
-    
+    <div class="carrinho-header">
+        <h1>Carrinho de Compras</h1>
+        <a href="{% url 'loja' %}" class="btn-voltar">Voltar à Loja</a>
+    </div>
+
     {% if carrinho_items %}
-        {% for item in carrinho_items %}
-            <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
-                <h3>{{ item.produto.nome }}</h3>
-                <p>Preço unitário: R$ {{ item.produto.preco }}</p>
-                <p>Quantidade: {{ item.quantidade }}</p>
-                <p>Subtotal: R$ {{ item.subtotal }}</p>
-                <form method="post" action="{% url 'remover_carrinho' item.produto.id %}" style="display: inline;">
-                    {% csrf_token %}
-                    <button type="submit">Remover uma unidade</button>
-                </form>
-            </div>
-        {% endfor %}
-        <h2>Total: R$ {{ total }}</h2>
+        <div class="carrinho-lista">
+            {% for item in carrinho_items %}
+                <div class="carrinho-item">
+                    <h3>{{ item.produto.nome }}</h3>
+                    <p>Preço unitário: R$ {{ item.produto.preco }}</p>
+                    <p>Quantidade: {{ item.quantidade }}</p>
+                    <p>Subtotal: R$ {{ item.subtotal }}</p>
+                    <form method="post" action="{% url 'remover_carrinho' item.produto.id %}" class="form-remover">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-remover">Remover uma unidade</button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+        <h2 class="total-carrinho">Total: R$ {{ total }}</h2>
     {% else %}
         <p>Carrinho vazio</p>
     {% endif %}

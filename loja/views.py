@@ -12,8 +12,8 @@ def loja(request):
     lista_produtos = Produto.objects.all()
 
     context = {
-        'titulo': 'Loja do Vinicius e Vitor',
-        'usuario': 'Lojinha dos twins',
+        'titulo': 'Jogos',
+        'usuario': 'Gamer',
         'lista': lista_produtos,
     }
 
